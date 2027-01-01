@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import 'screens/academy_screen.dart';
 import 'screens/auction_screen.dart';
+import 'screens/competitions_screen.dart';
 import 'screens/finances_screen.dart';
 import 'screens/home_hub_screen.dart';
 import 'screens/hq_screen.dart';
 import 'screens/match_screen.dart';
+import 'screens/settings_screen.dart';
 import 'screens/squad_screen.dart';
 import 'state/game_controller.dart';
 import 'theme/pitchline_theme.dart';
@@ -46,34 +48,48 @@ class _PitchlineAppState extends State<PitchlineApp> {
         return 'Auction Hall';
       case 5:
         return 'Finances & Table';
-      default:
+      case 6:
         return 'Academy & Staff';
+      case 7:
+        return 'Competitions';
+      default:
+        return 'Settings & Roster';
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Pitchline Cricket Manager',
-      debugShowCheckedModeBanner: false,
-      theme: PitchlineTheme.dark(),
-      home: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, _) {
-          final screens = [
-            HomeHubScreen(
-              controller: _controller,
-              onNavigate: (i) => setState(() => _selectedIndex = i),
-            ),
-            MatchScreen(controller: _controller),
-            SquadScreen(controller: _controller),
-            HqScreen(controller: _controller),
-            AuctionScreen(controller: _controller),
-            FinancesScreen(controller: _controller),
-            AcademyScreen(controller: _controller),
-          ];
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) {
+        final screens = [
+          HomeHubScreen(
+            controller: _controller,
+            onNavigate: (i) => setState(() => _selectedIndex = i),
+          ),
+          MatchScreen(controller: _controller),
+          SquadScreen(controller: _controller),
+          HqScreen(controller: _controller),
+          AuctionScreen(controller: _controller),
+          FinancesScreen(controller: _controller),
+          AcademyScreen(controller: _controller),
+          CompetitionsScreen(
+            controller: _controller,
+            onStartTournamentMatch: (fmt) {
+              _controller.startNewMatch(format: fmt);
+              setState(() => _selectedIndex = 1);
+            },
+          ),
+          SettingsScreen(controller: _controller),
+        ];
 
-          return Scaffold(
+        final accent = _controller.themeStyle.primaryColor;
+
+        return MaterialApp(
+          title: 'Pitchline Cricket Manager',
+          debugShowCheckedModeBanner: false,
+          theme: PitchlineTheme.dark(style: _controller.themeStyle),
+          home: Scaffold(
             appBar: AppBar(
               title: Row(
                 children: [
@@ -81,12 +97,12 @@ class _PitchlineAppState extends State<PitchlineApp> {
                     width: 28,
                     height: 28,
                     decoration: BoxDecoration(
-                      color: PitchlineColors.emerald.withValues(alpha: 0.16),
+                      color: accent.withValues(alpha: 0.16),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.sports_cricket,
-                      color: PitchlineColors.emerald,
+                      color: accent,
                       size: 18,
                     ),
                   ),
@@ -99,12 +115,22 @@ class _PitchlineAppState extends State<PitchlineApp> {
               ),
               actions: [
                 IconButton(
+                  tooltip: 'Competitions',
+                  onPressed: () => setState(() => _selectedIndex = 7),
+                  icon: Icon(
+                    Icons.emoji_events_outlined,
+                    color: _selectedIndex == 7
+                        ? accent
+                        : PitchlineColors.textPrimary,
+                  ),
+                ),
+                IconButton(
                   tooltip: 'Academy & Staff',
                   onPressed: () => setState(() => _selectedIndex = 6),
                   icon: Icon(
                     Icons.school_outlined,
                     color: _selectedIndex == 6
-                        ? PitchlineColors.emerald
+                        ? accent
                         : PitchlineColors.textPrimary,
                   ),
                 ),
@@ -114,7 +140,17 @@ class _PitchlineAppState extends State<PitchlineApp> {
                   icon: Icon(
                     Icons.leaderboard_outlined,
                     color: _selectedIndex == 5
-                        ? PitchlineColors.emerald
+                        ? accent
+                        : PitchlineColors.textPrimary,
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Settings & Roster',
+                  onPressed: () => setState(() => _selectedIndex = 8),
+                  icon: Icon(
+                    Icons.tune,
+                    color: _selectedIndex == 8
+                        ? accent
                         : PitchlineColors.textPrimary,
                   ),
                 ),
@@ -152,9 +188,9 @@ class _PitchlineAppState extends State<PitchlineApp> {
                 ),
               ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
