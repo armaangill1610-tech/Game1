@@ -5,6 +5,7 @@ import '../state/game_controller.dart';
 import '../theme/pitchline_theme.dart';
 import '../widgets/common_widgets.dart';
 import '../widgets/drs_review_sheet.dart';
+import '../widgets/match_charts.dart';
 
 class MatchScreen extends StatefulWidget {
   final GameController controller;
@@ -16,7 +17,7 @@ class MatchScreen extends StatefulWidget {
 }
 
 class _MatchScreenState extends State<MatchScreen> {
-  bool _showScorecard = false;
+  int _detailTab = 0; // 0 = Commentary, 1 = Scorecard, 2 = Charts
 
   void _openDrs(BuildContext context, DrsDecision decision) {
     showModalBottomSheet(
@@ -334,28 +335,38 @@ class _MatchScreenState extends State<MatchScreen> {
           }).toList(),
         ),
         const SizedBox(height: 16),
-        // Commentary / Scorecard toggle
+        // Commentary / Scorecard / Charts toggle
         Row(
           children: [
             Expanded(
               child: ChoiceChip(
-                label: const Center(child: Text('Commentary')),
-                selected: !_showScorecard,
-                onSelected: (_) => setState(() => _showScorecard = false),
+                label: const Center(child: Text('Live')),
+                selected: _detailTab == 0,
+                onSelected: (_) => setState(() => _detailTab = 0),
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: ChoiceChip(
                 label: const Center(child: Text('Scorecard')),
-                selected: _showScorecard,
-                onSelected: (_) => setState(() => _showScorecard = true),
+                selected: _detailTab == 1,
+                onSelected: (_) => setState(() => _detailTab = 1),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: ChoiceChip(
+                label: const Center(child: Text('Charts')),
+                selected: _detailTab == 2,
+                onSelected: (_) => setState(() => _detailTab = 2),
               ),
             ),
           ],
         ),
         const SizedBox(height: 12),
-        if (_showScorecard) ...[
+        if (_detailTab == 2) ...[
+          MatchChartsCard(events: m.events),
+        ] else if (_detailTab == 1) ...[
           const SectionHeader(title: 'BATTING CARD'),
           const SizedBox(height: 8),
           Card(
