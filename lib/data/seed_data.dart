@@ -1,0 +1,430 @@
+import '../models/game_models.dart';
+
+class SeedData {
+  static const userClubName = 'Emerald Mariners';
+  static const opponentClubName = 'Amber Strikers';
+  static const leagueName = 'Meridian T20 Cup';
+
+  static const nationalTeams = [
+    'Emerald XI',
+    'Southern Crown',
+    'Albion Lions',
+    'Aurora Green',
+    'Highveld United',
+    'Delta Tigers',
+  ];
+
+  static DailyChallenge todayChallenge() {
+    final day = DateTime.now().day;
+    final scenarios = const [
+      DailyChallenge(
+        title: 'Death-Overs Heist',
+        scenario: 'Need 42 off 18 balls with 4 wickets in hand under lights.',
+        targetRuns: 185,
+        startRuns: 143,
+        startWickets: 6,
+        oversRemaining: 3,
+      ),
+      DailyChallenge(
+        title: 'Powerplay Rescue',
+        scenario: 'Need 68 off 36 balls on a gripping evening deck.',
+        targetRuns: 162,
+        startRuns: 94,
+        startWickets: 5,
+        oversRemaining: 6,
+      ),
+      DailyChallenge(
+        title: 'Final-Over Thriller',
+        scenario: 'Need 16 off the last over with the tail exposed.',
+        targetRuns: 190,
+        startRuns: 174,
+        startWickets: 8,
+        oversRemaining: 1,
+      ),
+    ];
+    return scenarios[day % scenarios.length];
+  }
+
+  static List<Player> initialSquad() => const [
+        Player(
+          id: 'p1',
+          name: 'Aarav Kulkarni',
+          role: PlayerRole.batter,
+          age: 26,
+          batting: 86,
+          bowling: 24,
+          fielding: 79,
+          fitness: 92,
+          morale: 88,
+          form: 84,
+          wageMillions: 2.1,
+          isCaptain: true,
+        ),
+        Player(
+          id: 'p2',
+          name: 'Callum Reid',
+          role: PlayerRole.batter,
+          age: 24,
+          batting: 82,
+          bowling: 18,
+          fielding: 76,
+          fitness: 95,
+          morale: 82,
+          form: 79,
+          wageMillions: 1.6,
+        ),
+        Player(
+          id: 'p3',
+          name: 'Nikhil Rao',
+          role: PlayerRole.keeper,
+          age: 27,
+          batting: 78,
+          bowling: 15,
+          fielding: 89,
+          fitness: 90,
+          morale: 85,
+          form: 80,
+          wageMillions: 1.4,
+          isKeeper: true,
+        ),
+        Player(
+          id: 'p4',
+          name: 'Tariq Mahmood',
+          role: PlayerRole.allRounder,
+          age: 25,
+          batting: 77,
+          bowling: 79,
+          fielding: 81,
+          fitness: 88,
+          morale: 86,
+          form: 82,
+          wageMillions: 1.9,
+        ),
+        Player(
+          id: 'p5',
+          name: 'Devansh Nair',
+          role: PlayerRole.allRounder,
+          age: 22,
+          batting: 74,
+          bowling: 72,
+          fielding: 83,
+          fitness: 96,
+          morale: 90,
+          form: 77,
+          wageMillions: 0.9,
+        ),
+        Player(
+          id: 'p6',
+          name: 'Mason Brooks',
+          role: PlayerRole.batter,
+          age: 29,
+          batting: 80,
+          bowling: 20,
+          fielding: 74,
+          fitness: 84,
+          morale: 78,
+          form: 75,
+          wageMillions: 1.3,
+        ),
+        Player(
+          id: 'p7',
+          name: 'Rohan Deshmukh',
+          role: PlayerRole.bowler,
+          age: 26,
+          batting: 28,
+          bowling: 85,
+          fielding: 73,
+          fitness: 91,
+          morale: 84,
+          form: 86,
+          wageMillions: 1.7,
+        ),
+        Player(
+          id: 'p8',
+          name: 'Kieran Walsh',
+          role: PlayerRole.bowler,
+          age: 28,
+          batting: 22,
+          bowling: 83,
+          fielding: 70,
+          fitness: 87,
+          morale: 80,
+          form: 78,
+          wageMillions: 1.5,
+        ),
+        Player(
+          id: 'p9',
+          name: 'Sameer Qureshi',
+          role: PlayerRole.bowler,
+          age: 23,
+          batting: 32,
+          bowling: 81,
+          fielding: 77,
+          fitness: 94,
+          morale: 89,
+          form: 83,
+          wageMillions: 1.1,
+        ),
+        Player(
+          id: 'p10',
+          name: 'Jude Perera',
+          role: PlayerRole.bowler,
+          age: 25,
+          batting: 30,
+          bowling: 79,
+          fielding: 75,
+          fitness: 89,
+          morale: 81,
+          form: 74,
+          wageMillions: 1.0,
+        ),
+        Player(
+          id: 'p11',
+          name: 'Harshil Patel',
+          role: PlayerRole.allRounder,
+          age: 21,
+          batting: 69,
+          bowling: 74,
+          fielding: 80,
+          fitness: 97,
+          morale: 92,
+          form: 76,
+          wageMillions: 0.7,
+        ),
+      ];
+
+  static List<AcademyProspect> initialProspects() => const [
+        AcademyProspect(
+          id: 'ac1',
+          name: 'Riyan Sen',
+          role: PlayerRole.batter,
+          age: 18,
+          currentOvr: 68,
+          potentialMin: 81,
+          potentialMax: 89,
+          assessmentBand: 'Wonderkid',
+          promoteFeeM: 0.8,
+        ),
+        AcademyProspect(
+          id: 'ac2',
+          name: 'Toby Gallagher',
+          role: PlayerRole.bowler,
+          age: 19,
+          currentOvr: 66,
+          potentialMin: 76,
+          potentialMax: 84,
+          assessmentBand: 'First-XI Ready',
+          promoteFeeM: 0.6,
+        ),
+        AcademyProspect(
+          id: 'ac3',
+          name: 'Farhan Siddiqui',
+          role: PlayerRole.allRounder,
+          age: 20,
+          currentOvr: 64,
+          potentialMin: 78,
+          potentialMax: 88,
+          assessmentBand: 'Late Bloomer',
+          promoteFeeM: 0.5,
+        ),
+      ];
+
+  static List<StaffMember> initialStaff() => const [
+        StaffMember(
+          id: 'st1',
+          name: 'Graham Fletcher',
+          specialty: 'Batting',
+          rating: 4,
+          annualWageM: 0.9,
+          hired: true,
+        ),
+        StaffMember(
+          id: 'st2',
+          name: 'Pradeep Menon',
+          specialty: 'Bowling',
+          rating: 4,
+          annualWageM: 0.9,
+          hired: false,
+        ),
+        StaffMember(
+          id: 'st3',
+          name: 'Dr. Elena Novak',
+          specialty: 'Physio',
+          rating: 5,
+          annualWageM: 1.1,
+          hired: false,
+        ),
+        StaffMember(
+          id: 'st4',
+          name: 'Sanjay Kapoor',
+          specialty: 'Scouting',
+          rating: 4,
+          annualWageM: 0.8,
+          hired: true,
+        ),
+      ];
+
+  static List<Facility> initialFacilities() => const [
+        Facility(
+          id: 'stadium',
+          name: 'Harbour Stadium',
+          category: 'Matchday',
+          level: 2,
+          baseUpgradeCostM: 3.5,
+          effectPerLevel: '+18% ticket revenue & home crowd boost',
+        ),
+        Facility(
+          id: 'training',
+          name: 'Training Centre',
+          category: 'Performance',
+          level: 2,
+          baseUpgradeCostM: 2.8,
+          effectPerLevel: '+5% skill gain from squad drills',
+        ),
+        Facility(
+          id: 'youth',
+          name: 'Youth Academy',
+          category: 'Pathway',
+          level: 1,
+          baseUpgradeCostM: 2.2,
+          effectPerLevel: 'Unlocks higher-rated academy prospects',
+        ),
+        Facility(
+          id: 'medical',
+          name: 'Medical Lab',
+          category: 'Recovery',
+          level: 2,
+          baseUpgradeCostM: 2.4,
+          effectPerLevel: '+8% fitness recovery between fixtures',
+        ),
+        Facility(
+          id: 'commercial',
+          name: 'Commercial Hub',
+          category: 'Finance',
+          level: 1,
+          baseUpgradeCostM: 3.0,
+          effectPerLevel: '+12% sponsor payout each season',
+        ),
+      ];
+
+  static List<AuctionLot> initialAuctionLots() => const [
+        AuctionLot(
+          player: Player(
+            id: 'lot1',
+            name: 'Kabir Verma',
+            role: PlayerRole.allRounder,
+            age: 24,
+            batting: 83,
+            bowling: 80,
+            fielding: 85,
+            fitness: 94,
+            morale: 90,
+            form: 86,
+            wageMillions: 2.0,
+          ),
+          basePriceM: 1.5,
+          origin: 'Coastal League',
+        ),
+        AuctionLot(
+          player: Player(
+            id: 'lot2',
+            name: 'Liam Gallagher-Jones',
+            role: PlayerRole.batter,
+            age: 23,
+            batting: 84,
+            bowling: 20,
+            fielding: 82,
+            fitness: 95,
+            morale: 88,
+            form: 81,
+            wageMillions: 1.8,
+          ),
+          basePriceM: 1.2,
+          origin: 'Northern XI',
+        ),
+        AuctionLot(
+          player: Player(
+            id: 'lot3',
+            name: 'Rafiq Hasan',
+            role: PlayerRole.bowler,
+            age: 25,
+            batting: 26,
+            bowling: 87,
+            fielding: 74,
+            fitness: 90,
+            morale: 84,
+            form: 88,
+            wageMillions: 1.9,
+          ),
+          basePriceM: 1.6,
+          origin: 'Delta Knights',
+        ),
+        AuctionLot(
+          player: Player(
+            id: 'lot4',
+            name: 'Owen McAllister',
+            role: PlayerRole.keeper,
+            age: 26,
+            batting: 79,
+            bowling: 14,
+            fielding: 91,
+            fitness: 92,
+            morale: 85,
+            form: 83,
+            wageMillions: 1.4,
+          ),
+          basePriceM: 1.0,
+          origin: 'Highland Sixers',
+        ),
+      ];
+
+  static List<LeagueStanding> initialStandings() => const [
+        LeagueStanding(
+            teamName: 'Emerald Mariners',
+            played: 6,
+            won: 5,
+            lost: 1,
+            nrr: 1.24,
+            isUserTeam: true),
+        LeagueStanding(
+            teamName: 'Amber Strikers', played: 6, won: 4, lost: 2, nrr: 0.88),
+        LeagueStanding(
+            teamName: 'Coastal Royals', played: 6, won: 4, lost: 2, nrr: 0.42),
+        LeagueStanding(
+            teamName: 'Summit United', played: 6, won: 3, lost: 3, nrr: -0.11),
+        LeagueStanding(
+            teamName: 'Harbour Kings', played: 6, won: 1, lost: 5, nrr: -0.95),
+        LeagueStanding(
+            teamName: 'Valley Titans', played: 6, won: 1, lost: 5, nrr: -1.48),
+      ];
+
+  static List<NewsItem> initialNews() => const [
+        NewsItem(
+          title: 'Board Confidence High',
+          body:
+              'Top-2 qualification keeps the club ahead of its Season 1 objective.',
+          tag: 'BOARD',
+          timestamp: 'Today',
+        ),
+        NewsItem(
+          title: 'Upcoming Clash: Amber Strikers',
+          body:
+              'Evening deck at Harbour Stadium looks true with slight dew late on.',
+          tag: 'FIXTURE',
+          timestamp: '2h ago',
+        ),
+        NewsItem(
+          title: 'Youth Intake Ready',
+          body: 'Three academy prospects have updated scouting bands.',
+          tag: 'ACADEMY',
+          timestamp: '6h ago',
+        ),
+        NewsItem(
+          title: 'Auction Pool Updated',
+          body:
+              'Four high-impact prospects are now available in the Auction Hall.',
+          tag: 'MARKET',
+          timestamp: '1d ago',
+        ),
+      ];
+}
