@@ -1,5 +1,35 @@
 import 'package:flutter/material.dart';
 
+enum AppThemeStyle { emeraldNight, royalSapphire, crimsonLights, amberGold }
+
+extension AppThemeStyleX on AppThemeStyle {
+  String get label {
+    switch (this) {
+      case AppThemeStyle.emeraldNight:
+        return 'Emerald Night';
+      case AppThemeStyle.royalSapphire:
+        return 'Royal Sapphire';
+      case AppThemeStyle.crimsonLights:
+        return 'Crimson Lights';
+      case AppThemeStyle.amberGold:
+        return 'Amber Gold';
+    }
+  }
+
+  Color get primaryColor {
+    switch (this) {
+      case AppThemeStyle.emeraldNight:
+        return const Color(0xFF1FE39A);
+      case AppThemeStyle.royalSapphire:
+        return const Color(0xFF4DA3FF);
+      case AppThemeStyle.crimsonLights:
+        return const Color(0xFFFF5C72);
+      case AppThemeStyle.amberGold:
+        return const Color(0xFFF6C244);
+    }
+  }
+}
+
 class PitchlineColors {
   static const bg = Color(0xFF0A121C);
   static const surface = Color(0xFF121E2D);
@@ -15,14 +45,15 @@ class PitchlineColors {
 }
 
 class PitchlineTheme {
-  static ThemeData dark() {
-    const scheme = ColorScheme.dark(
-      primary: PitchlineColors.emerald,
+  static ThemeData dark({AppThemeStyle style = AppThemeStyle.emeraldNight}) {
+    final accent = style.primaryColor;
+    final scheme = ColorScheme.dark(
+      primary: accent,
       secondary: PitchlineColors.gold,
       surface: PitchlineColors.surface,
       error: PitchlineColors.danger,
-      onPrimary: Color(0xFF062116),
-      onSecondary: Color(0xFF261C02),
+      onPrimary: const Color(0xFF061610),
+      onSecondary: const Color(0xFF261C02),
       onSurface: PitchlineColors.textPrimary,
     );
 
@@ -48,16 +79,16 @@ class PitchlineTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: PitchlineColors.surface,
-        indicatorColor: PitchlineColors.emerald.withValues(alpha: 0.16),
+        indicatorColor: accent.withValues(alpha: 0.16),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return const IconThemeData(color: PitchlineColors.emerald);
+            return IconThemeData(color: accent);
           }
           return const IconThemeData(color: PitchlineColors.textSecondary);
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final color = states.contains(WidgetState.selected)
-              ? PitchlineColors.emerald
+              ? accent
               : PitchlineColors.textSecondary;
           return TextStyle(
             fontSize: 11,
@@ -70,8 +101,8 @@ class PitchlineTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: PitchlineColors.emerald,
-          foregroundColor: const Color(0xFF042217),
+          backgroundColor: accent,
+          foregroundColor: const Color(0xFF061610),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
