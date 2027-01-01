@@ -10,6 +10,7 @@ import '../data/seed_data.dart';
 import '../engine/auction_engine.dart';
 import '../engine/match_engine.dart';
 import '../models/game_models.dart';
+import '../theme/pitchline_theme.dart';
 
 class GameController extends ChangeNotifier {
   static String _slotKey(int slot) => 'pitchline.save.slot.$slot.v2';
@@ -20,7 +21,16 @@ class GameController extends ChangeNotifier {
 
   int activeSlot = 0;
   CareerMode careerMode = CareerMode.club;
+  AppThemeStyle themeStyle = AppThemeStyle.emeraldNight;
   String clubName = SeedData.userClubName;
+  String activeSponsor = 'Apex Kits';
+
+  final List<({String name, String perk, double bonusM})> availableSponsors =
+      const [
+    (name: 'Apex Kits', perk: 'Guaranteed annual payout', bonusM: 1.5),
+    (name: 'Harbour Energy', perk: 'High matchday bonus', bonusM: 2.4),
+    (name: 'Aurora Air', perk: 'Champions trophy bonus', bonusM: 3.1),
+  ];
 
   List<Player> squad = SeedData.initialSquad();
   List<AcademyProspect> prospects = SeedData.initialProspects();
@@ -74,14 +84,69 @@ class GameController extends ChangeNotifier {
   double get projectedTicketRevenueM =>
       3.8 + facilities.firstWhere((f) => f.id == 'stadium').level * 1.1;
 
-  double get projectedSponsorRevenueM =>
-      5.2 + facilities.firstWhere((f) => f.id == 'commercial').level * 1.3;
+  double get projectedSponsorRevenueM {
+    final sponsorBonus = availableSponsors
+        .firstWhere((s) => s.name == activeSponsor,
+            orElse: () => availableSponsors.first)
+        .bonusM;
+    return 4.2 +
+        sponsorBonus +
+        facilities.firstWhere((f) => f.id == 'commercial').level * 1.3;
+  }
 
   double get squadAverageRating => squad.isEmpty
       ? 0
       : squad.map((p) => p.overall).reduce((a, b) => a + b) / squad.length;
 
   DailyChallenge get dailyChallenge => SeedData.todayChallenge();
+
+  void setThemeStyle(AppThemeStyle style) {
+    themeStyle = style;
+    notifyListeners();
+  }
+
+  void selectSponsor(String name) {
+    activeSponsor = name;
+    HapticFeedback.lightImpact();
+    news = [
+      NewsItem(
+        title: 'New Sponsor Signed: $name',
+        body: 'Updated seasonal revenue projection in Finances.',
+        tag: 'FINANCE',
+        timestamp: 'Just now',
+      ),
+      ...news,
+    ];
+    _saveSlot(activeSlot);
+    notifyListeners();
+  }
+
+  String exportRosterJson() {
+    return const JsonEncoder.withIndent('  ')
+        .convert(squad.map((p) => p.toJson()).toList());
+  }
+
+  bool importRosterJson(String raw) {
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! List || decoded.isEmpty) return false;
+      final parsed = decoded
+          .map((e) => Player.fromJson(e as Map<String, dynamic>))
+          .toList();
+      squad = parsed;
+      _saveSlot(activeSlot);
+      notifyListeners();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void resetRosterToDefault() {
+    squad = SeedData.initialSquad();
+    _saveSlot(activeSlot);
+    notifyListeners();
+  }
 
   void switchCareerMode(CareerMode mode, {String? customClubName}) {
     careerMode = mode;
