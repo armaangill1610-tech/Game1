@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -19,7 +23,7 @@ jobs:
           cache: true
       - name: Generate Gradle wrapper
         run: |
-          flutter create --platforms=android --org com.pitchline .
+          flutter create --platforms=android,web --org com.pitchline .
           rm -f test/widget_test.dart
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
@@ -30,3 +34,16 @@ jobs:
           name: pitchline-cricket-manager-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
+      - run: flutter build web --release --base-href /Game1/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+  deploy-pages:
+    needs: build-apk
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
